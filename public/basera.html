@@ -4313,7 +4313,28 @@ function getSafetyTips(){
 }
 
 function getChats(){
-  try{ return JSON.parse(localStorage.getItem(CHATS_KEY) || '{}'); }catch(e){ return {}; }
+  try{
+    var parsed = JSON.parse(localStorage.getItem(CHATS_KEY) || '{}');
+    if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    var chats = {};
+    Object.keys(parsed).forEach(function(id){
+      var chat = parsed[id];
+      if(!chat || typeof chat !== 'object' || Array.isArray(chat)) return;
+      chat.listingId = id;
+      chat.title = typeof chat.title === 'string' ? chat.title : 'Property';
+      chat.ownerName = typeof chat.ownerName === 'string' && chat.ownerName ? chat.ownerName : 'Basera User';
+      chat.messages = Array.isArray(chat.messages) ? chat.messages.filter(function(message){
+        return message && typeof message === 'object' && typeof message.text === 'string';
+      }) : [];
+      chat.messages.forEach(function(message){
+        var time = new Date(message.time).getTime();
+        message.time = isFinite(time) ? time : 0;
+        message.from = message.from === 'me' ? 'me' : 'them';
+      });
+      chats[id] = chat;
+    });
+    return chats;
+  }catch(e){ return {}; }
 }
 function saveChats(chats){
   try{ localStorage.setItem(CHATS_KEY, JSON.stringify(chats)); }catch(e){}
