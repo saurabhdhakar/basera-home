@@ -23,6 +23,7 @@
   --marigold:#FF9F1C;
   --marigold-dark:#E68600;
   --bg:#F5F5F2;
+  --screen-background:#FFFFFF;
   --card:#FFFFFF;
   --line:#E4E3DD;
   --text:#1B2140;
@@ -52,10 +53,10 @@
 }
 *{box-sizing:border-box; margin:0; padding:0;}
 html{scroll-padding-top:env(safe-area-inset-top,0px);}
-html,body{height:100%;}
+html,body{height:100%;background:var(--screen-background);}
 body{
   font-family:'Inter',system-ui,sans-serif;
-  background:var(--bg);
+  background:var(--screen-background);
   color:var(--text);
   -webkit-font-smoothing:antialiased;
   padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));
@@ -550,7 +551,7 @@ header.top{
 
 /* ---------------- PROFILE SCREEN ---------------- */
 .profile-screen{
-  position:fixed; inset:0; z-index:55; background:#F3F6F4;
+  position:fixed; inset:0; z-index:55; background:var(--screen-background);
   transform:translateX(100%); transition:transform .22s ease;
   overflow-y:auto; padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));
 }
@@ -771,7 +772,7 @@ body.chat-list-open .nav-item.active svg{fill:var(--chat-selected);}
 
 /* ---------------- MY ADS SCREEN ---------------- */
 .app-screen{
-  position:fixed; inset:0; z-index:55; background:var(--bg);
+  position:fixed; inset:0; z-index:55; background:var(--screen-background);
   transform:translateX(100%); transition:transform .22s ease;
   overflow-y:auto; padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));
 }

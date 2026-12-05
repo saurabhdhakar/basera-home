@@ -1,4 +1,4 @@
-#myAdsScreen{--ma-g:#087443;--ma-o:#F7941D;--ma-bg:#F5F7F5;--ma-ink:#20243F;--ma-mut:#6B7280;--ma-gt:#E8F5EC;--ma-ot:#FFF3DF;background:var(--ma-bg);color:var(--ma-ink);overflow-x:hidden}
+#myAdsScreen{--ma-g:#087443;--ma-o:#F7941D;--ma-bg:var(--screen-background);--ma-ink:#20243F;--ma-mut:#6B7280;--ma-gt:#E8F5EC;--ma-ot:#FFF3DF;background:var(--ma-bg);color:var(--ma-ink);overflow-x:hidden}
 #myAdsScreen .mx-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--ma-g);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));min-height:56px}
 #myAdsScreen .mx-back{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ma-g);display:grid;place-items:center;border:0;flex-shrink:0;cursor:pointer}
 #myAdsScreen .mx-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;flex:1;min-width:0}

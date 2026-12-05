@@ -24,3 +24,4 @@
 - Keep property details presentation scoped to the embedded marketplace with browser-safe property data helpers; preserve RoomLocationBridge map events and existing call/chat handlers so redesigns do not alter session or contact rules.
 - Route the Room category through the shared details page with inline chips; transfer its values into the existing posting modal and specs payload so Next never publishes a listing.
 - Every new listing reaches the posting modal through openPhotoStep: launch the picker inside the Next click so browsers allow it, and reveal the photo dashboard only after the picker is dismissed.
+- Keep marketplace page backgrounds on a dedicated screen token, separate from control and card surfaces, so background changes preserve their styling.
