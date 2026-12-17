@@ -978,6 +978,33 @@ img{height:auto;}
 #commPage.room-mode .comm-foot{background:var(--chat-surface);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px))}
 #commPage.room-mode .comm-next{display:block;margin-inline:auto;background:var(--chat-blue);color:var(--chat-on-action);border-radius:8px;min-height:48px;font-size:18px}
 #commPage.room-mode .cf.err input,#commPage.room-mode .cf.err textarea{border-color:var(--danger)}
+
+/* Shared chrome for the five primary screens only. */
+header.top{background:#FFFFFF;color:#0F294A;border-bottom:1px solid #E2E8F0}
+header.top .brand,header.top .loc-btn,header.top .header-tool,header.top .search-box svg{color:#0F294A}
+#chatsListScreen .app-header{background:#FFFFFF;color:#0F294A;border:0;border-bottom:1px solid #E2E8F0}
+#chatsListScreen .app-header .ma-title,#chatsListScreen .app-header .p-back{color:#0F294A}
+#myAdsScreen .mx-head{background:#FFFFFF;color:#0F294A;border-bottom:1px solid #E2E8F0}
+#myAdsScreen .mx-plus-icon{color:#0F294A}
+#profileScreen .profile-header{background:#FFFFFF!important;color:#0F294A!important;border-bottom:1px solid #E2E8F0}
+#profileScreen .profile-header #profileBack{color:#0F294A!important}
+#profileScreen .profile-header .brand{color:#0F294A!important}
+#catPage .cat-page-head{background:#FFFFFF;border-bottom:1px solid #E2E8F0}
+#catPage .cat-page-head h2,#catPage .cat-back{color:#0F294A!important}
+
+.bottomnav{background:#FFFFFF;border-top:1px solid #E2E8F0}
+.bottomnav .nav-item{color:#1E293B;font-weight:500}
+.bottomnav .nav-item.active{color:#2563EB;font-weight:700}
+.bottomnav .nav-item svg{fill:none!important}
+.bottomnav .post-btn{background:#EA580C;color:#FFFFFF;box-shadow:0 6px 14px rgba(234,88,12,.28)}
+.bottomnav .post-btn svg path{stroke:#FFFFFF!important}
+#postNavBtn.active .post-btn{outline:3px solid #DBEAFE;outline-offset:2px}
+body.chat-list-open .bottomnav .nav-item{color:#1E293B!important}
+body.chat-list-open .bottomnav .nav-item.active{color:#2563EB!important;font-weight:700}
+body:has(#chatsListScreen.open) .bottomnav{z-index:60}
+body:has(#myAdsScreen.open) .bottomnav,body:has(#profileScreen.open) .bottomnav{z-index:56}
+body:has(#catPage.open) .bottomnav{z-index:121}
+#catPage .cat-grid{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 </style>
 <link rel="stylesheet" href="/property-details.css">
 <link rel="stylesheet" href="/property-posting.css">
@@ -3089,8 +3116,18 @@ document.getElementById('catGrid').innerHTML = CAT_PICKS.map(function(c, i){
   return '<button type="button" class="cat-cell" data-group="'+i+'"><span class="ci" aria-hidden="true">'+c.icon+'</span><span>'+c.label+'</span></button>';
 }).join('');
 var catPageFromForm = false;
-function openCatPage(fromForm){ catPageFromForm = !!fromForm; document.getElementById('catPage').classList.add('open'); }
-function closeCatPage(){ closeCatSubs(); document.getElementById('catPage').classList.remove('open'); }
+function openCatPage(fromForm){
+  catPageFromForm = !!fromForm;
+  if(!catPageFromForm){
+    document.querySelectorAll('.bottomnav .nav-item').forEach(function(item){ item.classList.remove('active'); });
+    document.getElementById('postNavBtn').classList.add('active');
+  }
+  document.getElementById('catPage').classList.add('open');
+}
+function closeCatPage(){
+  closeCatSubs(); document.getElementById('catPage').classList.remove('open');
+  if(!catPageFromForm) document.getElementById('homeNavBtn').classList.add('active');
+}
 document.getElementById('catBack').addEventListener('click', closeCatPage);
 document.getElementById('catGrid').addEventListener('click', function(e){
   var chip = e.target.closest('.cat-sub-chip');
@@ -3307,7 +3344,7 @@ document.getElementById('commNext').addEventListener('click', function(){
   document.getElementById('pSpecs').style.display = 'none';
 });
 document.getElementById('pCatChange').addEventListener('click', function(){ openCatPage(true); });
-function openPost(){ openCatPage(false); }
+function openPost(){ closeAllScreens(); openCatPage(false); }
 document.getElementById('postNavBtn').addEventListener('click', openPost);
 function selectPostCat(cat){
   state.postCat = cat;
@@ -3682,6 +3719,7 @@ function closeAllScreens(){
   document.getElementById('profileNavBtn').classList.remove('active');
   document.getElementById('myAdsNavBtn').classList.remove('active');
   document.getElementById('chatsNavBtn').classList.remove('active');
+  document.getElementById('postNavBtn').classList.remove('active');
 }
 function openProfileScreen(){
   closeAllScreens();
